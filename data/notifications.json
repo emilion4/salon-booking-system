@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1714521600000,
+    "type": "status-change",
+    "message": "Status changed from pending to deposit for John Doe",
+    "booking": {
+      "id": "sample-001",
+      "customerName": "John Doe"
+    },
+    "oldStatus": "pending",
+    "newStatus": "deposit",
+    "timestamp": "5/1/2025, 11:00:00 AM"
+  },
+  {
+    "id": 1714435200000,
+    "type": "info",
+    "message": "New booking created for Jane Smith",
+    "timestamp": "4/30/2025, 10:30:00 AM"
+  },
+  {
+    "id": 1714348800000,
+    "type": "status-change",
+    "message": "Status changed from deposit to confirmed for Alice Johnson",
+    "booking": {
+      "id": "sample-003",
+      "customerName": "Alice Johnson"
+    },
+    "oldStatus": "deposit",
+    "newStatus": "confirmed",
+    "timestamp": "4/29/2025, 2:15:00 PM"
+  }
+]

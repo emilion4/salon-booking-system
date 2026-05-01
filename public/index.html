@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book appointments at Emilion Saloon - Professional salon services with easy online booking.">
+    <meta name="keywords" content="Emilion Saloon, salon booking, hair salon, appointments">
+    <title>Emilion Saloon Booking System</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Emilion Saloon</h1>
+                <p class="tagline">Book Your Appointment Today</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Booking Form Section -->
+            <div class="booking-section">
+                <h2>📅 Book Your Appointment</h2>
+                
+                <form id="bookingForm" class="booking-form">
+                    <!-- Personal Information -->
+                    <fieldset class="form-section">
+                        <legend>Personal Information</legend>
+                        
+                        <div class="form-group">
+                            <label for="customerName">Full Name *</label>
+                            <input type="text" id="customerName" name="customerName" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" placeholder="e.g., 0712345678" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number *</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g., 0712345678" required>
+                        </div>
+                    </fieldset>
+
+                    <!-- Service Selection -->
+                    <fieldset class="form-section">
+                        <legend>Service Selection</legend>
+                        
+                        <div class="form-group">
+                            <label for="service">Choose Service *</label>
+                            <select id="service" name="service" required>
+                                <option value="">-- Select a Service --</option>
+                            </select>
+                            <div id="servicePrice" class="service-price"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notes">Special Notes / Preferences</label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Any special requests?"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Date and Time -->
+                    <fieldset class="form-section">
+                        <legend>Date & Time</legend>
+                        
+                        <div class="form-group">
+                            <label for="date">Select Date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Select Time *</label>
+                            <select id="time" name="time" required disabled>
+                                <option value="">-- Select Time Slot --</option>
+                            </select>
+                        </div>
+
+                        <!-- Calendar Preview -->
+                        <div id="calendarPreview" class="calendar-preview">
+                            <h4>📆 Calendar View</h4>
+                            <div id="miniCalendar" class="mini-calendar"></div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Location -->
+                    <fieldset class="form-section">
+                        <legend>Location</legend>
+                        
+                        <div class="form-group">
+                            <label for="location">Salon Location / Address *</label>
+                            <input type="text" id="location" name="location" placeholder="Enter salon address or select from map" required>
+                        </div>
+
+                        <div id="mapContainer" class="map-container">
+                            <p>📍 Click the button below to set location</p>
+                            <button type="button" id="getLocationBtn" class="btn-location">
+                                <i class="fas fa-map-marker-alt"></i> Get My Location
+                            </button>
+                        </div>
+                    </fieldset>
+
+                    <!-- Photo Upload -->
+                    <fieldset class="form-section">
+                        <legend>Photo Upload</legend>
+                        
+                        <div class="form-group">
+                            <label for="photo">Upload Reference Photo (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" id="photo" name="photo" accept="image/*">
+                                <label for="photo" class="file-label">
+                                    <i class="fas fa-cloud-upload-alt"></i> Click to upload or drag and drop
+                                </label>
+                            </div>
+                            <div id="photoPreview" class="photo-preview"></div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Booking Summary -->
+                    <div class="booking-summary">
+                        <h3>Booking Summary</h3>
+                        <div id="summaryContent" class="summary-content">
+                            <p class="empty-summary">Fill in the form to see summary</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check-circle"></i> Complete Booking
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Clear Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Booking Confirmation Section (Hidden) -->
+            <div id="confirmationSection" class="confirmation-section">
+                <div class="confirmation-card">
+                    <h2>✅ Booking Confirmed!</h2>
+                    <div id="confirmationContent"></div>
+                    
+                    <div class="payment-section">
+                        <h3>Payment Options</h3>
+                        <button id="mpesaPayBtn" class="btn btn-mpesa">
+                            <i class="fas fa-mobile-alt"></i> Pay with M-Pesa
+                        </button>
+                        <p class="payment-note">Amount will be shown after M-Pesa initiation</p>
+                    </div>
+
+                    <div class="whatsapp-section">
+                        <button id="whatsappBtn" class="btn btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> Confirm via WhatsApp
+                        </button>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="newBookingBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Make Another Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Elite Salon Booking System. All rights reserved.</p>
+            <p>📞 Contact: info@elite-salon.com | 📱 WhatsApp: +254712345678</p>
+        </footer>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing your request...</p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

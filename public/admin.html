@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Salon Booking System</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🛠️ Admin Panel</h2>
+                <p class="user-info">Owner Dashboard</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#bookings" class="nav-item" data-section="bookings">
+                    <i class="fas fa-calendar-check"></i> Bookings
+                </a>
+                <a href="#notifications" class="nav-item" data-section="notifications">
+                    <i class="fas fa-bell"></i> Notifications
+                    <span id="notificationBadge" class="badge">0</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+                <a href="index.html" class="nav-item" target="_blank">
+                    <i class="fas fa-arrow-left"></i> Back to Booking
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="exportBtn" class="btn-export">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <h1>Elite Salon - Admin Dashboard</h1>
+                <div class="header-info">
+                    <span id="currentTime" class="current-time"></span>
+                    <button id="refreshBtn" class="btn-refresh">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Pending</h3>
+                            <p id="pendingCount" class="stat-number">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon deposit">
+                            <i class="fas fa-money-bill"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Deposit Made</h3>
+                            <p id="depositCount" class="stat-number">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon confirmed">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Appointment Made</h3>
+                            <p id="confirmedCount" class="stat-number">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon completed">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Done</h3>
+                            <p id="doneCount" class="stat-number">0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Revenue</h3>
+                            <p id="totalRevenue" class="stat-number">KES 0</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Bookings</h3>
+                            <p id="totalBookings" class="stat-number">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Bookings -->
+                <div class="recent-bookings">
+                    <h2>Recent Bookings</h2>
+                    <div id="recentBookingsList" class="bookings-list"></div>
+                </div>
+            </section>
+
+            <!-- Bookings Section -->
+            <section id="bookings" class="section">
+                <div class="section-header">
+                    <h2>All Bookings</h2>
+                    <div class="filter-controls">
+                        <label for="statusFilter" class="filter-label">Filter by Status:</label>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="deposit">Deposit Made</option>
+                            <option value="confirmed">Appointment Made</option>
+                            <option value="done">Done</option>
+                        </select>
+                        <input type="text" id="searchInput" class="filter-input" placeholder="Search by name or email...">
+                    </div>
+                </div>
+
+                <div id="bookingsList" class="bookings-list"></div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section id="notifications" class="section">
+                <h2>Notifications & Activity Log</h2>
+                <div id="notificationsList" class="notifications-list"></div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="settings-form">
+                    <h2>Admin Settings</h2>
+
+                    <fieldset class="setting-group">
+                        <legend>Email Notifications</legend>
+                        <div class="form-group">
+                            <label for="ownerEmail">Owner Email Address</label>
+                            <input type="email" id="ownerEmail" placeholder="owner@salon.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="adminEmail">Admin Email Address</label>
+                            <input type="email" id="adminEmail" placeholder="admin@salon.com">
+                        </div>
+
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="emailOnBooking" checked>
+                            <label for="emailOnBooking">Send email on new booking</label>
+                        </div>
+
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="emailOnStatusChange" checked>
+                            <label for="emailOnStatusChange">Send email on status change</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="setting-group">
+                        <legend>Business Hours</legend>
+                        <div class="form-group">
+                            <label for="businessHours">Business Hours (JSON format)</label>
+                            <textarea id="businessHours" rows="10" class="json-textarea"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="setting-group">
+                        <legend>Data Management</legend>
+                        <button id="clearOldDataBtn" class="btn btn-danger">
+                            <i class="fas fa-trash"></i> Clear Old Data (30+ days)
+                        </button>
+                        <button id="backupDataBtn" class="btn btn-primary">
+                            <i class="fas fa-database"></i> Backup All Data
+                        </button>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button id="saveSettingsBtn" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for editing booking status -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Update Booking Status</h2>
+            <div id="modalBookingInfo"></div>
+            
+            <div class="status-options">
+                <button class="status-btn pending" data-status="pending">
+                    <i class="fas fa-hourglass-half"></i> Pending
+                </button>
+                <button class="status-btn deposit" data-status="deposit">
+                    <i class="fas fa-money-bill"></i> Deposit Made
+                </button>
+                <button class="status-btn confirmed" data-status="confirmed">
+                    <i class="fas fa-check-circle"></i> Appointment Made
+                </button>
+                <button class="status-btn completed" data-status="done">
+                    <i class="fas fa-star"></i> Done
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label for="statusNotes">Add Notes</label>
+                <textarea id="statusNotes" placeholder="Optional notes about this status change..." rows="3"></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button id="confirmStatusBtn" class="btn btn-success">Confirm Status Change</button>
+                <button class="btn btn-secondary close-modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>
